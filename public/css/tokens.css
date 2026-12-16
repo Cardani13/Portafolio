@@ -1,0 +1,56 @@
+/* Variables de diseño de Cardani13. Tema oscuro por defecto; claro con data-tema="claro" en <html>.
+   Todo color del sitio sale de aquí: para cambiar la paleta, solo se toca este archivo. */
+:root {
+  --letra-titulo: 'Jersey 15', sans-serif;      /* h1, h2, h3: peso 400 */
+  --letra-logo: 'Jacquard 24', serif;           /* solo la palabra "Cardani" */
+  --letra-texto: 'Fira Sans', sans-serif;       /* 400, 500, 600 */
+  --letra-codigo: 'Fira Code', monospace;       /* tecnologías, fechas */
+
+  --fondo: #1a1625;
+  --panel: #2a2140;
+  --borde: #5b3a6e;
+  --titulo: #ffffff;
+  --texto: #c9c1d9;
+  --acento: #e0457b;         /* botón principal y elemento activo */
+  --sobre-acento: #120f1b;
+  --acento-hover: #f2a0bd;
+  --sobre-hover: #120f1b;
+  --foco: #7fd1c7;           /* contorno de teclado */
+  --enlace: #f2a0bd;
+  --placa: #1a1625;          /* recuadro detrás de los iconos, igual en ambos temas */
+  --hero: #ffffff;           /* texto sobre la ilustración de la portada */
+  --velo: rgba(26, 22, 37, .6); /* fondo detrás del texto de la portada */
+  --cielo: #1a1625;          /* color de relleno arriba de la escena */
+
+  --ancho: 1152px;           /* ancho del contenido */
+  --margen: 28px;
+  --espacio-seccion: 128px;
+
+  --paso: 4px;               /* unidad de la rejilla de píxeles */
+  --mov: .24s steps(4);
+}
+[data-tema='claro'] {
+  --fondo: #dfe3f5;
+  --panel: #eef0fa;
+  --borde: #90a5d5;
+  --titulo: #2a2140;
+  --texto: #35355a;
+  --acento: #a82458;
+  --sobre-acento: #ffffff;
+  --acento-hover: #2a2140;
+  --sobre-hover: #ffffff;
+  --foco: #1f5a57;
+  --enlace: #a82458;
+  --hero: #1a1625;
+  --velo: rgba(223, 227, 245, .55);
+  --cielo: #6978b8;
+}
+@media (max-width: 760px) {
+  :root { --margen: 20px; --espacio-seccion: 80px; }
+}
+
+/* Borde con esquinas de píxel: se usa en tarjetas, fichas y botones */
+.borde-pixel {
+  box-shadow: 0 -4px 0 var(--borde), 0 4px 0 var(--borde), -4px 0 0 var(--borde), 4px 0 0 var(--borde);
+}
+.pixel { image-rendering: pixelated; }

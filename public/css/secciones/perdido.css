@@ -1,0 +1,11 @@
+/* Página 404: la habitación secreta (320 × 180 a ×2, o ×3 en pantallas grandes). */
+.perdido { min-height: 100vh; display: grid; place-items: center; padding: 28px; }
+.perdido__contenido { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 960px; }
+.perdido__cuarto {
+  width: 640px; height: 360px; max-width: 100%;
+  background: url('/assets/img/extra/cuarto-oscuro.png') center / 640px 360px no-repeat;
+  image-rendering: pixelated;
+}
+[data-tema='claro'] .perdido__cuarto { background-image: url('/assets/img/extra/cuarto-claro.png'); }
+@media (min-width: 1100px) { .perdido__cuarto { width: 960px; height: 540px; background-size: 960px 540px; } }
+@media (max-width: 680px) { .perdido__cuarto { width: 320px; height: 180px; background-size: 320px 180px; } }

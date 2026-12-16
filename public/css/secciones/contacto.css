@@ -1,0 +1,61 @@
+/* Contacto: la carta se abre al llegar y deja ver el formulario. */
+.contacto {
+  display: grid; gap: 48px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+@media (max-width: 860px) { .contacto { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.contacto__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.contacto__titulo { display: flex; align-items: center; gap: 16px; }
+.contacto__texto { margin: 0; max-width: 46ch; }
+
+/* Hoja de 4 cuadros de 16 px mostrada a ×6 */
+.carta {
+  width: 64px; height: 64px; flex: none;
+  background: url('/assets/img/iconos/carta-abriendo.png') 0 0 / 256px 64px no-repeat;
+}
+.carta.abierta { animation: abrir-carta .48s steps(3) forwards; }
+@keyframes abrir-carta { from { background-position: 0 0; } to { background-position: -192px 0; } }
+
+.contacto__correo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.contacto__correo code { font-size: 16px; color: var(--titulo); }
+.contacto__aviso { font: 400 14px/20px var(--letra-codigo); color: var(--foco); }
+.contacto__botones { display: flex; flex-wrap: wrap; gap: 16px; }
+.icono-boton { width: 18px; height: 18px; margin-right: 8px; flex: none; }
+
+/* ---------- Formulario ---------- */
+.formulario {
+  position: relative; margin: 4px; padding: 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--panel);
+  border-top: 4px solid var(--acento);
+  transition: transform var(--mov), opacity var(--mov);
+}
+.contacto:not(.visible) .formulario { opacity: 0; transform: translateY(16px); }
+.formulario__fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font: 500 13px/18px var(--letra-codigo); color: var(--titulo); }
+.campo input, .campo textarea {
+  width: 100%; padding: 10px 12px; border: 2px solid var(--borde); border-radius: 0;
+  font: 400 16px/24px var(--letra-texto);
+  background: var(--fondo); color: var(--titulo);
+  transition: border-color var(--mov);
+}
+.campo input::placeholder, .campo textarea::placeholder { color: var(--texto); opacity: .6; }
+.campo input:hover, .campo textarea:hover { border-color: var(--acento-hover); }
+.campo textarea { resize: vertical; min-height: 120px; }
+.campo input:focus-visible, .campo textarea:focus-visible { outline: none; border-color: var(--foco); }
+.campo [aria-invalid='true'] { border-color: var(--acento); }
+
+/* El campo trampa se saca de la vista sin display:none, que algunos bots detectan */
+.campo--trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.formulario .boton { align-self: flex-start; }
+.formulario__estado { min-height: 28px; font-weight: 500; }
+.formulario__estado.ok { color: var(--foco); }
+.formulario__estado.error { color: var(--acento); }
+
+@media (prefers-reduced-motion: reduce) {
+  .carta { background-position: -192px 0; }
+  .contacto:not(.visible) .formulario { opacity: 1; transform: none; }
+}

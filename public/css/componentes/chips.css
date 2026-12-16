@@ -1,0 +1,12 @@
+/* Etiquetas de tecnologías */
+.chips {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin: 0; padding: 4px; list-style: none;
+}
+.chips li {
+  padding: 4px 12px;
+  font: 400 15px/24px var(--letra-codigo);
+  color: var(--titulo);
+  background: var(--fondo);
+  box-shadow: 0 -4px 0 var(--borde), 0 4px 0 var(--borde), -4px 0 0 var(--borde), 4px 0 0 var(--borde);
+}

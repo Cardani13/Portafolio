@@ -1,0 +1,14 @@
+/* Punto de entrada de los estilos. El orden importa: primero variables, luego base, componentes y secciones. */
+@import url('tokens.css');
+@import url('base.css');
+
+@import url('componentes/botones.css');
+@import url('componentes/chips.css');
+@import url('componentes/nav.css');
+
+@import url('secciones/portada.css');
+@import url('secciones/proyectos.css');
+@import url('secciones/tecnologias.css');
+@import url('secciones/sobre-mi.css');
+@import url('secciones/contacto.css');
+@import url('secciones/pie.css');

@@ -1,0 +1,115 @@
+/* Portada: escena de 5 capas con parallax, velo detrás del texto, ventanas de proyectos y farol. */
+.portada {
+  position: relative; overflow: hidden;
+  height: 720px;
+  background: var(--cielo);
+}
+
+/* Cada capa es la ilustración de 480 × 180 mostrada a ×4 */
+.capa {
+  position: absolute; inset: 0 -16px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 1920px 720px;
+}
+.capa--cielo { background-image: url('/assets/img/escena/cielo-oscuro.png'); }
+.capa--nubes { background-image: url('/assets/img/escena/nubes-oscuro.png'); animation: deriva 24s steps(12) infinite alternate; }
+.capa--lejos { background-image: url('/assets/img/escena/lejos-oscuro.png'); }
+.capa--medio { background-image: url('/assets/img/escena/medio-oscuro.png'); }
+.capa--frente { background-image: url('/assets/img/escena/frente-oscuro.png'); }
+[data-tema='claro'] .capa--cielo { background-image: url('/assets/img/escena/cielo-claro.png'); }
+[data-tema='claro'] .capa--nubes { background-image: url('/assets/img/escena/nubes-claro.png'); }
+[data-tema='claro'] .capa--lejos { background-image: url('/assets/img/escena/lejos-claro.png'); }
+[data-tema='claro'] .capa--medio { background-image: url('/assets/img/escena/medio-claro.png'); }
+[data-tema='claro'] .capa--frente { background-image: url('/assets/img/escena/frente-claro.png'); }
+
+@keyframes deriva { from { margin-left: -24px; } to { margin-left: 24px; } }
+
+/* Velo detrás del texto: tono sólido y luego 3 franjas de tramado de píxel (75 %, 50 %, 25 %) */
+.portada__velo { position: absolute; inset: 0 0 80px 0; display: flex; pointer-events: none; } /* el suelo queda libre */
+.velo__solido { flex: 0 0 calc(50% - 160px); background: var(--velo); }
+.velo__tramado {
+  flex: 0 0 32px; background: var(--velo);
+  -webkit-mask-size: 8px 8px; mask-size: 8px 8px;
+  image-rendering: pixelated;
+}
+.velo__tramado--75 { -webkit-mask-image: url('/assets/img/escena/tramado-75.png'); mask-image: url('/assets/img/escena/tramado-75.png'); }
+.velo__tramado--50 { -webkit-mask-image: url('/assets/img/escena/tramado-50.png'); mask-image: url('/assets/img/escena/tramado-50.png'); }
+.velo__tramado--25 { -webkit-mask-image: url('/assets/img/escena/tramado-25.png'); mask-image: url('/assets/img/escena/tramado-25.png'); }
+
+.portada__contenido {
+  position: relative; z-index: 2;
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin: 0 auto; padding: 24px var(--margen);
+  display: flex; flex-direction: column; gap: 56px;
+  pointer-events: none;
+}
+.portada__contenido > * { pointer-events: auto; }
+
+.portada__texto {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+  max-width: 640px;
+}
+.portada__texto h1, .portada__texto .titulo-nombre { color: var(--hero); }
+.portada__texto .titulo-nombre { margin-top: -8px; }
+.portada__descripcion { max-width: 440px; font-size: 20px; line-height: 30px; font-weight: 500; color: var(--hero); }
+
+/* ---------- La ciudad como menú ---------- */
+.ciudad { position: absolute; inset: 0 -16px; z-index: 1; pointer-events: none; }
+
+.ventana {
+  position: absolute;
+  width: 12px; height: 12px; padding: 0; border: 0; margin: -6px 0 0 -6px;
+  background: var(--acento);
+  box-shadow: 0 0 0 4px rgba(224, 69, 123, .35);
+  cursor: pointer; pointer-events: auto;
+  animation: parpadeo 3.2s steps(2) infinite;
+}
+.ventana:nth-child(2n) { animation-delay: .8s; }
+.ventana:hover, .ventana:focus-visible { background: var(--foco); box-shadow: 0 0 0 4px var(--foco); animation: none; }
+.ventana::after {
+  content: attr(data-nombre);
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  white-space: nowrap; padding: 4px 12px;
+  font: 500 15px/24px var(--letra-codigo);
+  background: var(--panel); color: var(--titulo);
+  box-shadow: 0 -4px 0 var(--borde), 0 4px 0 var(--borde), -4px 0 0 var(--borde), 4px 0 0 var(--borde);
+  opacity: 0; transition: opacity var(--mov); pointer-events: none;
+}
+.ventana:hover::after, .ventana:focus-visible::after { opacity: 1; }
+@keyframes parpadeo { 50% { box-shadow: 0 0 0 8px rgba(224, 69, 123, .2); } }
+
+.andamio { position: absolute; width: 64px; height: 96px; image-rendering: pixelated; pointer-events: auto; }
+.andamio::after { content: none; }
+
+/* ---------- Farol que sigue al cursor (solo tema oscuro) ---------- */
+.farol {
+  position: absolute; z-index: 1; left: 0; top: 0;
+  width: 192px; height: 192px; margin: -96px 0 0 -96px;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle closest-side,
+    rgba(127, 209, 199, .20) 0 33%,
+    rgba(127, 209, 199, .12) 33% 66%,
+    rgba(127, 209, 199, .06) 66% 100%,
+    transparent 100%);
+  transition: opacity var(--mov);
+}
+.portada:hover .farol.activo { opacity: 1; }
+[data-tema='claro'] .farol { display: none; }
+
+@media (min-width: 1890px) {
+  .portada { height: 1080px; }
+  .capa { background-size: 2880px 1080px; }
+}
+
+@media (max-width: 900px) {
+  .ciudad { display: none; }
+}
+
+@media (max-width: 760px) {
+  .portada { height: 880px; }
+  .portada__velo { flex-direction: column; bottom: 0; }
+  .velo__solido { flex-basis: 448px; }
+}
+
+@media (pointer: coarse) { .farol { display: none; } }

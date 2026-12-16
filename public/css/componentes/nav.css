@@ -1,0 +1,36 @@
+/* Navegación principal de la portada */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca__sello { width: 64px; height: 64px; position: relative; }
+.marca__sello img { width: 64px; height: 64px; }
+.marca__nombre { font: 400 48px/48px var(--letra-logo); color: var(--hero); }
+
+.nav__enlaces { display: flex; align-items: center; gap: 32px; }
+
+.nav__enlace {
+  position: relative;
+  padding: 8px 0;
+  font-weight: 500; font-size: 17px;
+  color: var(--hero); text-decoration: none;
+}
+/* Marcador de píxel bajo la sección actual o al pasar el cursor */
+.nav__enlace::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: var(--acento);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--mov);
+}
+.nav__enlace:hover, .nav__enlace[aria-current='true'] { color: var(--hero); }
+.nav__enlace:hover::after, .nav__enlace[aria-current='true']::after { transform: scaleX(1); }
+
+/* Eclipse: el sello nuevo entra en 4 pasos al cambiar de tema */
+.marca__sello.eclipse img { animation: eclipse var(--mov); }
+@keyframes eclipse {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 760px) {
+  .marca__nombre, .nav__enlace { display: none; }
+}

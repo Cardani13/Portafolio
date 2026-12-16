@@ -1,0 +1,65 @@
+/* Reglas generales: fondo, letras, enlaces, foco y utilidades. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 18px/28px var(--letra-texto);
+  transition: background-color var(--mov), color var(--mov);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--letra-titulo);
+  font-weight: 400;
+  color: var(--titulo);
+}
+
+.titulo-xl { font-size: 96px; line-height: 88px; }
+.titulo-l { font-size: 72px; line-height: 68px; }
+.titulo-nombre { font: 400 48px/52px var(--letra-titulo); }
+
+a { color: var(--enlace); }
+a:hover { color: var(--titulo); }
+
+img { display: block; }
+.pixel, .capa { image-rendering: pixelated; }
+.icono-16 { width: 16px; height: 16px; background: var(--placa); box-shadow: 0 0 0 4px var(--placa); }
+
+code, kbd { font-family: var(--letra-codigo); }
+
+:focus-visible { outline: 4px solid var(--foco); outline-offset: 4px; }
+
+.contenedor {
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin: 0 auto;
+  padding: 0 var(--margen);
+}
+
+.seccion { padding-top: var(--espacio-seccion); scroll-margin-top: 24px; }
+
+/* Cielo vivo de fondo (js/modules/cielo.js): queda detrás de todo y no recibe clics */
+.cielo-fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+
+/* Enlace para saltar la portada con teclado */
+.saltar {
+  position: absolute; left: 16px; top: -80px; z-index: 20;
+  background: var(--acento); color: var(--sobre-acento);
+  padding: 12px 16px; font-weight: 600;
+}
+.saltar:focus { top: 16px; }
+
+@media (max-width: 760px) {
+  .titulo-xl { font-size: 60px; line-height: 56px; }
+  .titulo-l { font-size: 48px; line-height: 48px; }
+  .titulo-nombre { font-size: 34px; line-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,21 @@
+/* Sobre mí: descripción a la izquierda y formación académica a la derecha. */
+.sobre-mi {
+  display: grid; gap: 32px 56px; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+}
+.sobre-mi__titulo { grid-column: 1 / -1; margin: 0; }
+.sobre-mi__texto { display: flex; flex-direction: column; gap: 16px; }
+.sobre-mi__texto p { margin: 0; font-size: 18px; line-height: 30px; text-wrap: pretty; }
+.sobre-mi__texto p:first-child { color: var(--titulo); }
+
+.formacion { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+.formacion__titulo { margin: 0; font: 500 13px/18px var(--letra-codigo); color: var(--texto); }
+/* Línea de tiempo: una línea fina con un punto de píxel por cada etapa */
+.formacion__lista { margin: 0; padding: 0 0 0 24px; list-style: none; display: flex; flex-direction: column; gap: 24px; border-left: 2px solid var(--borde); }
+.formacion__item { position: relative; }
+.formacion__item::before { content: ''; position: absolute; left: -31px; top: 8px; width: 12px; height: 12px; background: var(--acento); }
+.formacion__item + .formacion__item::before { background: var(--borde); }
+.formacion__item p { margin: 0; }
+.formacion__grado { font: 600 19px/26px var(--letra-texto); color: var(--titulo); }
+.formacion__lugar { font-size: 16px; line-height: 24px; }
+.formacion__estado { font: 400 13px/20px var(--letra-codigo); color: var(--enlace); }

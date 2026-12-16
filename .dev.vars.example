@@ -1,0 +1,11 @@
+# Copia este archivo como .dev.vars para probar el formulario en tu computadora.
+# .dev.vars está en .gitignore: nunca se sube al repo.
+
+# Clave secreta de prueba de Turnstile (siempre aprueba). En producción va la tuya.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+# Clave de API de Resend con permiso solo de envío
+RESEND_API_KEY=re_tu_clave
+
+# Bandeja donde quieres recibir los mensajes del formulario
+CONTACT_TO=tu-correo@ejemplo.com

@@ -1,0 +1,85 @@
+{
+  "_ayuda": "Para agregar un proyecto, copia un bloque y cambia sus datos. 'rol' es lo que hiciste tú en el equipo. 'tecnologias' son solo las que usaste en tu rol y deben llamarse igual que en tecnologias.json. 'app', 'codigo' y 'captura' son opcionales: si faltan, su botón o recuadro no se muestra. 'medalla' es uno de: regional, nacional, nasa, techweek, personal. 'paneo' mueve la franja de la ficha a otro punto de la ciudad (en px). 'ventana' es el punto de la portada donde vive el proyecto, en píxeles del arte de 480 × 180.",
+  "proyectos": [
+    {
+      "id": "sigriv",
+      "nombre": "SIGRIV",
+      "icono": "cono",
+      "descripcion": "Plataforma web donde la ciudadanía marca en un mapa baches, fugas o luminarias, con foto, y sigue su reporte con un folio. Los reportes cercanos se agrupan en una sola incidencia que sube de prioridad.",
+      "rol": "Backend",
+      "tecnologias": ["Python", "FastAPI", "Supabase"],
+      "aplicacion": "InnovaTecNM 2026, HackaTec etapa regional · primer lugar",
+      "medalla": "regional",
+      "app": "https://hackatec-regional.vercel.app",
+      "codigo": "https://github.com/Wharf-Code-Solutions/HackatecRegional",
+      "captura": "/assets/img/capturas/sigriv.webp",
+      "paneo": 0,
+      "ventana": { "x": 299, "y": 112 }
+    },
+    {
+      "id": "centinela",
+      "nombre": "CENTINELA",
+      "icono": "torre",
+      "descripcion": "Monitoreo y alertas de contaminación del agua en la cuenca del Alto Atoyac, entre Puebla y Tlaxcala. Detecta descargas nuevas comparando cada punto con su propia historia y estima hasta dónde llegan río abajo.",
+      "rol": "Full stack",
+      "tecnologias": ["Python", "JavaScript", "React", "MapLibre", "Mapbox GL", "H3"],
+      "aplicacion": "HackaTec 2026, etapa nacional · reto SECIHTI Puebla",
+      "medalla": "nacional",
+      "app": "https://hackatec-nacional.vercel.app",
+      "codigo": "https://github.com/Wharf-Code-Solutions/HackatecNacional",
+      "captura": "/assets/img/capturas/centinela.webp",
+      "paneo": -160,
+      "ventana": { "x": 328, "y": 113 }
+    },
+    {
+      "id": "ignissync",
+      "nombre": "IgnisSync",
+      "icono": "llama",
+      "descripcion": "Une el registro mundial de focos de calor de NASA FIRMS (MODIS y VIIRS, 2000 a 2026) en una sola serie comparable, y lo ofrece en una app web para ver qué meses y años tuvieron más fuego en cualquier zona de América.",
+      "rol": "Datos",
+      "tecnologias": ["Python", "DuckDB", "H3"],
+      "aplicacion": "NASA Space Apps Challenge 2026 · equipo MEIREKI",
+      "medalla": "nasa",
+      "app": "https://nasa-space-apps-challenge-orpin.vercel.app/",
+      "codigo": "https://github.com/EvaristoRT/NASA-SpaceAppsChallenge",
+      "captura": "/assets/img/capturas/ignissync.webp",
+      "paneo": 280,
+      "ventana": { "x": 355, "y": 124 }
+    },
+    {
+      "id": "jarana",
+      "nombre": "JARANA",
+      "icono": "jarana",
+      "descripcion": "Plataforma turística y gamificada del Centro Histórico de Veracruz. Arma una ruta a pie según tus gustos y tu tiempo, con un reto en cada parada y doblones para canjear en comercios locales.",
+      "rol": "Full stack",
+      "tecnologias": ["TypeScript", "React", "Mapbox GL", "Python", "FastAPI", "Supabase", "PostgreSQL"],
+      "aplicacion": "Hackathon TechWeek",
+      "medalla": "techweek",
+      "app": "https://techweek-eta.vercel.app",
+      "codigo": "https://github.com/Wharf-Code-Solutions/TechWeek",
+      "captura": "/assets/img/capturas/jarana.webp",
+      "paneo": -320,
+      "ventana": { "x": 374, "y": 118 }
+    },
+    {
+      "id": "akasha",
+      "nombre": "AKASHA web",
+      "icono": "libro",
+      "descripcion": "Biblioteca personal de la saga Fate y el Nasuverse. Ordena todas las obras para saber en qué orden verlas y lleva la cuenta de lo que ya viste.",
+      "rol": "Full stack",
+      "tecnologias": ["TypeScript", "Next.js", "React", "Supabase"],
+      "aplicacion": "Proyecto personal",
+      "medalla": "personal",
+      "app": "https://fate-fan-web.vercel.app",
+      "codigo": "https://github.com/Cardani13/akasha-web",
+      "captura": "/assets/img/capturas/akasha.webp",
+      "paneo": 480,
+      "ventana": { "x": 412, "y": 100 }
+    }
+  ],
+  "proximamente": {
+    "x": 452,
+    "y": 104,
+    "texto": "Próximo proyecto en obra"
+  }
+}

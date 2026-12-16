@@ -1,0 +1,62 @@
+/* Tecnologías: un cielo nocturno con una constelación por grupo. El cielo es oscuro en ambos temas. */
+.tecnologias__intro { max-width: 640px; margin: 16px 0 32px; font-size: 18px; line-height: 28px; }
+
+.cielo-tec { padding: 20px; background: #120f1b; }
+.cielo-tec svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.polvo { fill: #fff; opacity: .3; }
+.polvo--titila { animation: titilar 3s steps(2) infinite; }
+@keyframes titilar { 50% { opacity: .08; } }
+
+.constelacion__nombre { font: 400 24px var(--letra-titulo); fill: #fff; }
+.constelacion__linea { stroke: #5b3a6e; stroke-width: 2; stroke-dasharray: 4 6; }
+
+.estrella { cursor: pointer; outline: none; }
+.estrella__base { fill: #1a1625; stroke: #5b3a6e; stroke-width: 2; transition: transform var(--mov); transform-box: fill-box; transform-origin: center; }
+.estrella:hover .estrella__base { transform: scale(1.15); stroke: #e0457b; }
+.estrella text { font: 400 14px var(--letra-codigo); fill: #c9c1d9; text-anchor: middle; }
+
+
+@media (max-width: 760px) { .cielo-tec { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .polvo--titila { animation: none; } .estrella__base { transition: none; } }
+
+.estrella.elegida .estrella__base { stroke: #e0457b; stroke-width: 3; fill: #2a2140; }
+.estrella.elegida text { fill: #fff; }
+.estrella:focus-visible .estrella__base { stroke: #7fd1c7; stroke-width: 3; }
+
+/* Recuadro con el uso de la tecnología elegida; altura fija para que nada brinque */
+.detalle-tec {
+  margin: 16px 4px 4px; padding: 16px 20px; min-height: 96px;
+  display: flex; gap: 16px; align-items: center; background: var(--panel);
+}
+.detalle-tec img { width: 40px; height: 40px; flex: none; padding: 6px; box-sizing: content-box; background: #1a1625; }
+.detalle-tec p { margin: 0; }
+.detalle-tec__nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 600 18px/26px var(--letra-texto); color: var(--titulo); }
+.detalle-tec__nombre small { font: 400 13px/18px var(--letra-codigo); color: var(--enlace); }
+.detalle-tec__uso { font-size: 16px; line-height: 24px; }
+
+
+/* Arrastre: la estrella no hace scroll al tocarla y se agranda mientras se sujeta */
+.estrella { touch-action: none; cursor: grab; }
+.estrella.sujeta { cursor: grabbing; }
+.estrella.sujeta .estrella__base { transform: scale(1.25); stroke: #e0457b; fill: #2a2140; transition: none; }
+
+/* Lista desplegable en tabla */
+.tabla-tec { margin: 20px 4px 0; }
+.tabla-tec summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font: 500 15px/1 var(--letra-texto); color: var(--enlace); list-style: none; }
+.tabla-tec summary::-webkit-details-marker { display: none; }
+.tabla-tec summary::before { content: '▸'; transition: transform var(--mov); }
+.tabla-tec[open] summary::before { transform: rotate(90deg); }
+.tabla-tec__marco { overflow-x: auto; margin-top: 8px; }
+.tabla-tec table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.tabla-tec th, .tabla-tec td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.tabla-tec thead th { font: 500 13px/18px var(--letra-codigo); color: var(--texto); }
+.tabla-tec tbody th { font-weight: 600; color: var(--titulo); white-space: nowrap; }
+.tabla-tec tbody th img { display: inline-block; width: 20px; height: 20px; margin-right: 10px; vertical-align: -4px; padding: 3px; box-sizing: content-box; background: #1a1625; }
+.tabla-tec td:nth-child(2) { white-space: nowrap; color: var(--enlace); font: 400 13px/22px var(--letra-codigo); }
+@media (max-width: 600px) {
+  .tabla-tec thead { display: none; }
+  .tabla-tec tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+  .tabla-tec th, .tabla-tec td { border: 0; padding: 2px 0; }
+}
+.en-movimiento .polvo--titila { animation-play-state: paused; } /* menos repintado mientras se arrastra */

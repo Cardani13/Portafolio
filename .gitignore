@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Secretos locales: nunca se suben
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# Archivos de Wrangler y del sistema
+.wrangler/
+.DS_Store
+Thumbs.db

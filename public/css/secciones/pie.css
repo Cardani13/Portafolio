@@ -1,0 +1,7 @@
+/* Pie de página con el sello */
+.pie {
+  display: flex; align-items: center; gap: 16px;
+  padding-top: var(--espacio-seccion); padding-bottom: 48px;
+  font: 400 14px/20px var(--letra-codigo);
+}
+.pie img { width: 32px; height: 32px; }

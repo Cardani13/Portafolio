@@ -1,0 +1,113 @@
+/* Proyectos: lista a la izquierda y ficha a la derecha. */
+.proyectos { display: flex; flex-direction: column; gap: 48px; }
+
+.proyectos__cuerpo { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+
+/* ---------- Lista ---------- */
+.lista { flex: 1 1 250px; display: flex; flex-direction: column; gap: 8px; }
+
+.lista__item {
+  width: 100%; min-height: 60px; padding: 10px 16px;
+  display: flex; align-items: center; gap: 18px;
+  border: 0; text-align: left; cursor: pointer;
+  font: 500 18px/24px var(--letra-texto);
+  background: transparent; color: var(--texto);
+  transition: background-color var(--mov), color var(--mov);
+}
+.lista__item:hover { background: var(--panel); color: var(--titulo); }
+.lista__item:focus-visible { outline-offset: -4px; }
+.lista__item img {
+  width: 32px; height: 32px; flex: none;
+  transition: transform var(--mov);
+}
+.lista__item:hover img { transform: translateY(-4px); }
+/* Solo el proyecto activo lleva placa oscura: menos bloques negros en la lista */
+.lista__item[aria-pressed='true'] { background: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+.lista__item[aria-pressed='true'] img { background: var(--placa); box-shadow: 0 0 0 4px var(--placa); }
+
+/* ---------- Ficha ---------- */
+.ficha {
+  flex: 999 1 560px; min-width: 0; margin: 4px;
+  display: flex; flex-direction: column;
+  background: var(--panel);
+}
+
+/* Franja baja de horizonte: se desplaza a otro punto de la ciudad en cada proyecto */
+.ficha__franja {
+  height: 80px;
+  background-repeat: repeat-x;
+  background-size: 1920px 720px;
+  background-image: url('/assets/img/escena/escena-oscuro.png');
+  image-rendering: pixelated;
+  transition: background-position .6s steps(10);
+}
+[data-tema='claro'] .ficha__franja { background-image: url('/assets/img/escena/escena-claro.png'); }
+
+.ficha__cuerpo { padding: 0 36px 32px; display: flex; flex-direction: column; gap: 32px; }
+
+.ficha__articulo { display: flex; flex-direction: column; gap: 28px; }
+.ficha__articulo.entra { animation: entra var(--mov); }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.ficha__cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; }
+.ficha__icono { background: var(--placa); padding: 16px; margin-top: -48px; }
+.ficha__icono img { width: 96px; height: 96px; }
+
+.ficha__columnas {
+  display: grid; gap: 36px; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.ficha__info { display: flex; flex-direction: column; gap: 24px; }
+.ficha__descripcion { color: var(--titulo); text-wrap: pretty; }
+
+.ficha__datos { margin: 0; display: flex; flex-direction: column; gap: 20px; border-top: 4px solid var(--borde); padding-top: 20px; }
+.ficha__datos dt { font: 600 14px/20px var(--letra-texto); color: var(--titulo); margin-bottom: 8px; }
+.ficha__datos dd { margin: 0; }
+
+.medalla { display: flex; align-items: center; gap: 12px; color: var(--titulo); font: 400 16px/24px var(--letra-codigo); }
+.medalla img { width: 32px; height: 32px; flex: none; }
+
+.ficha__botones { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+
+.ficha__captura { margin: 4px; }
+/* Todas las capturas ocupan el mismo marco 16:10; si una es vertical (como JARANA) se centra sin estirar */
+.ficha__captura { position: relative; aspect-ratio: 16 / 10; background: var(--fondo); overflow: hidden; }
+.ficha__captura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ficha__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.ficha__ayuda { font: 400 14px/20px var(--letra-codigo); color: var(--texto); }
+.ficha__ayuda kbd {
+  display: inline-block; min-width: 24px; padding: 0 4px; text-align: center;
+  background: var(--fondo); color: var(--titulo);
+  box-shadow: 0 -2px 0 var(--borde), 0 2px 0 var(--borde), -2px 0 0 var(--borde), 2px 0 0 var(--borde);
+}
+.ficha__flechas { display: flex; gap: 24px; }
+
+@media (max-width: 760px) {
+  .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
+  .lista__item { padding: 10px 12px; gap: 14px; font-size: 16px; line-height: 20px; }
+  .ficha__cuerpo { padding: 0 20px 24px; }
+  .ficha__ayuda { display: none; }
+  .ficha__flechas { width: 100%; justify-content: space-between; }
+}
+
+/* Contexto: evento con su medalla y, debajo, mi rol */
+.ficha__contexto { margin: 0; display: grid; grid-template-columns: 24px 1fr; gap: 2px 10px; align-items: start; font: 400 14px/22px var(--letra-codigo); color: var(--texto); }
+.ficha__contexto img { width: 24px; height: 24px; grid-row: span 2; }
+.ficha__rol { grid-column: 2; color: var(--enlace); }
+.ficha__info { gap: 20px !important; }
+
+/* La navegación vive bajo la captura para no dejar espacio muerto */
+.ficha__lado { display: flex; flex-direction: column; gap: 24px; }
+.ficha__lado .ficha__pie { margin-top: 0; padding-top: 0; border: 0; flex-wrap: nowrap; }
+.ficha__lado .ficha__flechas { display: flex; gap: 16px; flex: none; }
+.ficha__lado .ficha__ayuda { display: none; }
+.ficha__lado .ficha__pie { justify-content: flex-end; }
+
+/* Los botones quedan anclados abajo: no se mueven aunque cambie el largo del texto */
+.ficha { display: flex; flex-direction: column; }
+.ficha__cuerpo, .ficha__articulo, .ficha__columnas { flex: 1; }
+.ficha__columnas { align-items: stretch !important; }
+.ficha__info .ficha__botones { margin-top: auto; }
+.ficha__lado .ficha__hueco-pie { margin-top: auto; }

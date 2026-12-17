@@ -1,5 +1,5 @@
 // Lista de proyectos y ficha con el detalle del seleccionado.
-import { $, crear } from './utilidades.js';
+import { $, crear, sinMovimiento } from './utilidades.js';
 
 const MEDALLAS = {
   regional: 'Medalla regional',
@@ -53,32 +53,76 @@ export function iniciarProyectos(proyectos) {
   const lista = $('lista-proyectos');
   const ficha = $('ficha');
   const franja = $('franja');
+  const contador = $('contador-proyectos');
+  const tarjeta = document.querySelector('.ficha');
+  const cuerpo = document.querySelector('.ficha__cuerpo');
   const pie = document.querySelector('.ficha__pie');
+  // En celular la navegación es una barra pegada abajo de la ficha; en escritorio vive bajo la captura
+  const movil = matchMedia('(max-width: 760px)');
   let actual = 0;
 
   lista.append(...proyectos.map(crearBotonLista));
 
-  function ver(indice, { enfocar = false } = {}) {
+  function pintar(p) {
+    ficha.replaceChildren(...crearFicha(p));
+    if (movil.matches) cuerpo.append(pie);
+    else ficha.querySelector('.ficha__hueco-pie').append(pie);
+  }
+
+  // En celular, tras cambiar de proyecto, se acomoda la vista para que la descripción se lea completa
+  function acomodarVista() {
+    const limite = innerHeight - pie.offsetHeight - 12;
+    const descripcion = ficha.querySelector('.ficha__descripcion').getBoundingClientRect();
+    const arriba = lista.getBoundingClientRect().top;
+    if (arriba >= 0 && descripcion.bottom <= limite) return;
+    // Si caben la lista y la descripción juntas, se muestra desde la lista; si no, desde la ficha
+    const destino = descripcion.bottom - arriba + 12 <= limite ? lista : tarjeta;
+    const y = destino.getBoundingClientRect().top + scrollY - 12;
+    scrollTo({ top: y, behavior: sinMovimiento() ? 'auto' : 'smooth' });
+  }
+
+  function ver(indice, { enfocar = false, desplazar = false } = {}) {
     actual = (indice + proyectos.length) % proyectos.length;
     const p = proyectos[actual];
 
-    ficha.replaceChildren(...crearFicha(p));
-    ficha.querySelector('.ficha__hueco-pie').append(pie);
+    pintar(p);
     ficha.classList.remove('entra');
     void ficha.offsetWidth;
     ficha.classList.add('entra');
+    contador.textContent = `${actual + 1} / ${proyectos.length}`;
 
     lista.querySelectorAll('.lista__item').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === p.id)));
     franja.style.backgroundPosition = `calc(50% + ${p.paneo}px) -380px`;
-    if (enfocar) lista.querySelector(`[data-id="${p.id}"]`).focus();
+
+    // La lista en celular es una fila deslizable: el proyecto activo queda centrado en ella
+    const activo = lista.querySelector(`[data-id="${p.id}"]`);
+    if (lista.scrollWidth > lista.clientWidth) {
+      // Sin animación: Chrome cancela un desplazamiento suave si empieza otro a la vez
+      lista.scrollLeft = activo.offsetLeft - (lista.clientWidth - activo.offsetWidth) / 2;
+    }
+    if (desplazar && movil.matches) acomodarVista();
+    if (enfocar) activo.focus();
   }
 
   lista.addEventListener('click', (e) => {
     const boton = e.target.closest('.lista__item');
-    if (boton) ver(proyectos.findIndex((p) => p.id === boton.dataset.id));
+    if (boton) ver(proyectos.findIndex((p) => p.id === boton.dataset.id), { desplazar: true });
   });
-  $('btn-anterior').addEventListener('click', () => ver(actual - 1));
-  $('btn-siguiente').addEventListener('click', () => ver(actual + 1));
+  $('btn-anterior').addEventListener('click', () => ver(actual - 1, { desplazar: true }));
+  $('btn-siguiente').addEventListener('click', () => ver(actual + 1, { desplazar: true }));
+
+  // Deslizar el dedo a los lados sobre la ficha cambia de proyecto
+  let toque = null;
+  tarjeta.addEventListener('touchstart', (e) => {
+    toque = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  tarjeta.addEventListener('touchend', (e) => {
+    if (!toque) return;
+    const dx = e.changedTouches[0].clientX - toque.x;
+    const dy = e.changedTouches[0].clientY - toque.y;
+    toque = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) ver(actual + (dx < 0 ? 1 : -1), { desplazar: true });
+  }, { passive: true });
 
   // Flechas ← → cuando la sección de proyectos está en pantalla
   const seccion = $('proyectos');
@@ -91,20 +135,29 @@ export function iniciarProyectos(proyectos) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); ver(actual - 1); }
   });
 
-  // Todas las fichas miden lo mismo: se toma la altura del proyecto más largo
+  // En escritorio todas las fichas miden lo mismo: se toma la altura del proyecto más largo.
+  // En celular cada ficha mide lo suyo, para no dejar huecos en los proyectos cortos.
   function igualarAltura() {
     ficha.style.minHeight = '';
-    let mayor = 0;
-    for (const p of proyectos) {
-      ficha.replaceChildren(...crearFicha(p));
-      ficha.querySelector('.ficha__hueco-pie').append(pie);
-      mayor = Math.max(mayor, ficha.offsetHeight);
+    if (!movil.matches) {
+      let mayor = 0;
+      for (const p of proyectos) {
+        pintar(p);
+        mayor = Math.max(mayor, ficha.offsetHeight);
+      }
+      ficha.style.minHeight = `${mayor}px`;
     }
-    ficha.style.minHeight = `${mayor}px`;
     ver(actual);
   }
+  // En celular la barra del navegador cambia el alto al desplazarse: solo se vuelve a medir si cambia el ancho
   let espera;
-  addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(igualarAltura, 150); });
+  let ancho = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === ancho) return;
+    ancho = innerWidth;
+    clearTimeout(espera);
+    espera = setTimeout(igualarAltura, 150);
+  });
 
   ver(0);
   igualarAltura();

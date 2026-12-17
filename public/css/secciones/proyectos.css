@@ -84,14 +84,6 @@
 }
 .ficha__flechas { display: flex; gap: 24px; }
 
-@media (max-width: 760px) {
-  .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
-  .lista__item { padding: 10px 12px; gap: 14px; font-size: 16px; line-height: 20px; }
-  .ficha__cuerpo { padding: 0 20px 24px; }
-  .ficha__ayuda { display: none; }
-  .ficha__flechas { width: 100%; justify-content: space-between; }
-}
-
 /* Contexto: evento con su medalla y, debajo, mi rol */
 .ficha__contexto { margin: 0; display: grid; grid-template-columns: 24px 1fr; gap: 2px 10px; align-items: start; font: 400 14px/22px var(--letra-codigo); color: var(--texto); }
 .ficha__contexto img { width: 24px; height: 24px; grid-row: span 2; }
@@ -111,3 +103,49 @@
 .ficha__columnas { align-items: stretch !important; }
 .ficha__info .ficha__botones { margin-top: auto; }
 .ficha__lado .ficha__hueco-pie { margin-top: auto; }
+
+/* El contador "2 / 5" solo se usa en la barra de celular */
+.ficha__contador { display: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .proyectos { gap: 28px; }
+  .proyectos__cuerpo { gap: 20px; }
+
+  /* Lista en una sola fila que se desliza a los lados: deja la ficha a la vista */
+  .lista {
+    position: relative; flex: 1 1 100%; flex-direction: row; gap: 8px;
+    margin: -4px; padding: 4px;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .lista::-webkit-scrollbar { display: none; }
+  .lista__item {
+    width: auto; flex: none; min-height: 48px; padding: 8px 14px 8px 10px; gap: 10px;
+    font-size: 16px; line-height: 20px; white-space: nowrap; scroll-snap-align: center;
+  }
+  .lista__item img { width: 24px; height: 24px; }
+  .lista__item:hover img { transform: none; }
+
+  /* Ficha más compacta para que la descripción entre completa en pantalla */
+  .ficha__franja { height: 56px; }
+  .ficha__cuerpo { padding: 0 20px; gap: 24px; }
+  .ficha__articulo { gap: 20px; }
+  .ficha__cabecera { flex-wrap: nowrap; gap: 16px; }
+  .ficha__cabecera h3 { min-width: 0; font-size: clamp(32px, 11vw, 40px); line-height: 1; }
+  .ficha__icono { flex: none; padding: 8px; margin-top: -32px; }
+  .ficha__icono img { width: 56px; height: 56px; }
+  .ficha__columnas { gap: 24px; }
+  .ficha__botones { gap: 12px 16px; }
+  .ficha__botones .boton { flex: 1 1 auto; justify-content: center; padding: 12px 14px; }
+
+  /* Anterior y Siguiente en una barra pegada abajo mientras se lee la ficha */
+  .ficha__cuerpo > .ficha__pie {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: 0 -20px; padding: 8px 16px;
+    background: var(--panel); box-shadow: 0 -4px 0 var(--borde);
+  }
+  .ficha__ayuda { display: none; }
+  .ficha__flechas { width: 100%; justify-content: space-between; align-items: center; gap: 12px; }
+  .ficha__flechas .boton { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+  .ficha__contador { display: block; font: 400 14px/20px var(--letra-codigo); color: var(--texto); }
+}

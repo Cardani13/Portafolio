@@ -195,8 +195,8 @@
           <label for="f-sitio">Sitio web</label>
           <input id="f-sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <!-- Clave pública de Turnstile. Esta es la de prueba de Cloudflare: cámbiala por la tuya (ver README) -->
-        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="auto" data-language="es"></div>
+        <!-- Clave pública de Turnstile (la clave secreta vive solo como secreto del Worker) -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2fWtOENNENzMOz" data-theme="auto" data-language="es"></div>
         <button type="submit" class="boton" id="btn-enviar">Enviar mensaje</button>
         <p class="formulario__estado" id="estado-formulario" role="status"></p>
       </form>

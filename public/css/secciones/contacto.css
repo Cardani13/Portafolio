@@ -20,7 +20,6 @@
 .contacto__correo code { font-size: 16px; color: var(--titulo); }
 .contacto__aviso { font: 400 14px/20px var(--letra-codigo); color: var(--foco); }
 .contacto__botones { display: flex; flex-wrap: wrap; gap: 16px; }
-.icono-boton { width: 18px; height: 18px; margin-right: 8px; flex: none; }
 
 /* ---------- Formulario ---------- */
 .formulario {

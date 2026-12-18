@@ -20,3 +20,11 @@
 
 .boton[disabled] { opacity: .6; cursor: progress; }
 
+/* Botón visible pero aún sin destino (p. ej. el CV antes de subirlo) */
+.boton--inactivo { cursor: default; }
+.boton--inactivo:hover { --b: var(--borde); }
+.boton--inactivo:active { transform: none; }
+
+/* Icono SVG dentro de un botón (GitHub, LinkedIn, CV) */
+.icono-boton { width: 18px; height: 18px; margin-right: 8px; flex: none; }
+

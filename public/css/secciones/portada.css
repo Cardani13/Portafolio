@@ -52,6 +52,7 @@
 }
 .portada__texto h1, .portada__texto .titulo-nombre { color: var(--hero); }
 .portada__texto .titulo-nombre { margin-top: -8px; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-left: -4px; }
 .portada__descripcion { max-width: 440px; font-size: 20px; line-height: 30px; font-weight: 500; color: var(--hero); }
 
 /* ---------- La ciudad como menú ---------- */
@@ -109,7 +110,11 @@
 @media (max-width: 760px) {
   .portada { height: 880px; }
   .portada__velo { flex-direction: column; bottom: 0; }
-  .velo__solido { flex-basis: 448px; }
+  .velo__solido { flex-basis: 560px; }
+  /* Ver proyectos ocupa la fila completa; GitHub y CV comparten la de abajo */
+  .portada__acciones { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 360px; }
+  .portada__acciones .boton { justify-content: center; }
+  .portada__acciones .boton:first-child { grid-column: 1 / -1; }
 }
 
 @media (pointer: coarse) { .farol { display: none; } }

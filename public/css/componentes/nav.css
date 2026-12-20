@@ -24,6 +24,12 @@
 .nav__enlace:hover, .nav__enlace[aria-current='true'] { color: var(--hero); }
 .nav__enlace:hover::after, .nav__enlace[aria-current='true']::after { transform: scaleX(1); }
 
+/* Cambio de idioma: "ES / EN" con el idioma actual resaltado; va pegado al botón del tema */
+.boton-idioma { gap: 6px; padding: 12px 16px; margin-left: -16px; font-family: var(--letra-codigo); }
+.boton-idioma [data-idioma] { opacity: .55; }
+.boton-idioma .activo { opacity: 1; color: var(--acento); }
+.boton-idioma__barra { opacity: .4; }
+
 /* Eclipse: el sello nuevo entra en 4 pasos al cambiar de tema */
 .marca__sello.eclipse img { animation: eclipse var(--mov); }
 @keyframes eclipse {
@@ -33,4 +39,9 @@
 
 @media (max-width: 760px) {
   .marca__nombre, .nav__enlace { display: none; }
+  /* Solo quedan los botones de tema e idioma: se juntan para que quepan en una línea */
+  .nav { gap: 12px; }
+  .nav__enlaces { gap: 12px; }
+  .nav__enlaces .boton { white-space: nowrap; padding: 12px 14px; margin: 4px 0; }
+  .boton-idioma { margin-left: 0; }
 }

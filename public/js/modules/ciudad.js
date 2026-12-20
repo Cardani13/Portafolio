@@ -1,5 +1,6 @@
 // La ciudad como menú: una ventana encendida en la portada por cada proyecto.
 import { $, crear } from './utilidades.js';
+import { t, local, alCambiarIdioma } from './idioma.js';
 
 // La escena mide 480 × 180 px de arte y se muestra centrada y pegada abajo
 const ANCHO_ARTE = 480;
@@ -10,7 +11,8 @@ export function iniciarCiudad(datos, verProyecto) {
   const portada = $('portada');
 
   const ventanas = datos.proyectos.map((p) => {
-    const boton = crear('button', { type: 'button', clase: 'ventana', 'data-nombre': p.nombre, 'aria-label': `Ver ${p.nombre}` });
+    const boton = crear('button', { type: 'button', clase: 'ventana', 'data-nombre': p.nombre, 'aria-label': t('ciudad.ver', p.nombre) });
+    alCambiarIdioma(() => boton.setAttribute('aria-label', t('ciudad.ver', p.nombre)));
     boton.addEventListener('click', () => {
       verProyecto(p.id);
       $('proyectos').scrollIntoView();
@@ -20,7 +22,8 @@ export function iniciarCiudad(datos, verProyecto) {
 
   if (datos.proximamente) {
     const a = datos.proximamente;
-    const andamio = crear('img', { clase: 'andamio', src: '/assets/img/escena/andamio.png', alt: '', title: a.texto });
+    const andamio = crear('img', { clase: 'andamio', src: '/assets/img/escena/andamio.png', alt: '', title: local(a, 'texto') });
+    alCambiarIdioma(() => { andamio.title = local(a, 'texto'); });
     ventanas.push({ el: andamio, x: a.x, y: a.y, andamio: true });
   }
 

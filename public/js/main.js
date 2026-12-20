@@ -1,4 +1,5 @@
 // Punto de entrada: arranca cada parte de la página.
+import { iniciarIdioma, t } from './modules/idioma.js';
 import { iniciarTema } from './modules/tema.js';
 import { iniciarParallax } from './modules/parallax.js';
 import { iniciarFarol } from './modules/farol.js';
@@ -10,6 +11,7 @@ import { iniciarContacto } from './modules/contacto.js';
 import { iniciarCielo } from './modules/cielo.js';
 import { iniciarTecnologias } from './modules/tecnologias.js';
 
+iniciarIdioma();
 iniciarTema();
 iniciarCielo();
 iniciarParallax();
@@ -25,5 +27,5 @@ Promise.all([cargarProyectos(), cargarTecnologias()])
   })
   .catch((error) => {
     console.error('No se pudieron cargar los proyectos', error);
-    document.getElementById('ficha').textContent = 'No se pudieron cargar los proyectos. Recarga la página.';
+    document.getElementById('ficha').textContent = t('proyectos.error');
   });

@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Para agregar un proyecto, copia un bloque y cambia sus datos. 'rol' es lo que hiciste tú en el equipo. 'tecnologias' son solo las que usaste en tu rol y deben llamarse igual que en tecnologias.json. 'app', 'codigo' y 'captura' son opcionales: si faltan, su botón o recuadro no se muestra. 'medalla' es uno de: regional, nacional, nasa, techweek, personal. 'paneo' mueve la franja de la ficha a otro punto de la ciudad (en px). 'ventana' es el punto de la portada donde vive el proyecto, en píxeles del arte de 480 × 180.",
+  "_ayuda": "Para agregar un proyecto, copia un bloque y cambia sus datos. 'rol' es lo que hiciste tú en el equipo. 'tecnologias' son solo las que usaste en tu rol y deben llamarse igual que en tecnologias.json. 'app', 'codigo' y 'captura' son opcionales: si faltan, su botón o recuadro no se muestra. 'medalla' es uno de: regional, nacional, nasa, techweek, personal. 'paneo' mueve la franja de la ficha a otro punto de la ciudad (en px). 'ventana' es el punto de la portada donde vive el proyecto, en píxeles del arte de 480 × 180. 'en' guarda la versión en inglés de 'descripcion', 'aplicacion' y 'rol'; si falta un campo ahí, se usa el de español.",
   "proyectos": [
     {
       "id": "sigriv",
@@ -14,7 +14,11 @@
       "codigo": "https://github.com/Wharf-Code-Solutions/HackatecRegional",
       "captura": "/assets/img/capturas/sigriv.webp",
       "paneo": 0,
-      "ventana": { "x": 299, "y": 112 }
+      "ventana": { "x": 299, "y": 112 },
+      "en": {
+        "descripcion": "Web platform where citizens pin potholes, leaks or broken streetlights on a map, with a photo, and follow their report with a tracking number. Nearby reports are grouped into a single incident that rises in priority.",
+        "aplicacion": "InnovaTecNM 2026, HackaTec regional stage · first place"
+      }
     },
     {
       "id": "centinela",
@@ -29,7 +33,11 @@
       "codigo": "https://github.com/Wharf-Code-Solutions/HackatecNacional",
       "captura": "/assets/img/capturas/centinela.webp",
       "paneo": -160,
-      "ventana": { "x": 328, "y": 113 }
+      "ventana": { "x": 328, "y": 113 },
+      "en": {
+        "descripcion": "Water pollution monitoring and alerts for the Alto Atoyac basin, between Puebla and Tlaxcala. It detects new discharges by comparing each point with its own history and estimates how far downstream they reach.",
+        "aplicacion": "HackaTec 2026, national stage · SECIHTI Puebla challenge"
+      }
     },
     {
       "id": "ignissync",
@@ -44,7 +52,12 @@
       "codigo": "https://github.com/EvaristoRT/NASA-SpaceAppsChallenge",
       "captura": "/assets/img/capturas/ignissync.webp",
       "paneo": 280,
-      "ventana": { "x": 355, "y": 124 }
+      "ventana": { "x": 355, "y": 124 },
+      "en": {
+        "descripcion": "Merges the NASA FIRMS global record of fire hotspots (MODIS and VIIRS, 2000 to 2026) into a single comparable series, and offers it in a web app to see which months and years had the most fire in any area of the Americas.",
+        "aplicacion": "NASA Space Apps Challenge 2026 · team MEIREKI",
+        "rol": "Data"
+      }
     },
     {
       "id": "jarana",
@@ -59,7 +72,11 @@
       "codigo": "https://github.com/Wharf-Code-Solutions/TechWeek",
       "captura": "/assets/img/capturas/jarana.webp",
       "paneo": -320,
-      "ventana": { "x": 374, "y": 118 }
+      "ventana": { "x": 374, "y": 118 },
+      "en": {
+        "descripcion": "Gamified tourism platform for the Historic Center of Veracruz. It builds a walking route around your interests and your time, with a challenge at each stop and doubloons to redeem at local shops.",
+        "aplicacion": "TechWeek Hackathon"
+      }
     },
     {
       "id": "akasha",
@@ -74,12 +91,17 @@
       "codigo": "https://github.com/Cardani13/akasha-web",
       "captura": "/assets/img/capturas/akasha.webp",
       "paneo": 480,
-      "ventana": { "x": 412, "y": 100 }
+      "ventana": { "x": 412, "y": 100 },
+      "en": {
+        "descripcion": "Personal library for the Fate saga and the Nasuverse. It orders every work so you know which order to watch them in and keeps track of what you have already seen.",
+        "aplicacion": "Personal project"
+      }
     }
   ],
   "proximamente": {
     "x": 452,
     "y": 104,
-    "texto": "Próximo proyecto en obra"
+    "texto": "Próximo proyecto en obra",
+    "en": { "texto": "Next project under construction" }
   }
 }

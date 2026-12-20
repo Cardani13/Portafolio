@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carlos Daniel Rodríguez Cano · Portafolio</title>
-  <meta name="description" content="Portafolio de Carlos Daniel Rodríguez Cano, estudiante de Ingeniería en Sistemas Computacionales. Desarrollo web y trabajo en equipo en proyectos de innovación y hackathons.">
+  <title data-t="pagina.titulo">Carlos Daniel Rodríguez Cano · Portafolio</title>
+  <meta name="description" data-t-attr="content:pagina.descripcion" content="Portafolio de Carlos Daniel Rodríguez Cano, estudiante de Ingeniería en Sistemas Computacionales. Desarrollo web y trabajo en equipo en proyectos de innovación y hackathons.">
   <meta name="theme-color" content="#1a1625">
   <link rel="canonical" href="https://cardani.dev/">
 
@@ -18,8 +18,8 @@
 
   <link rel="icon" href="/assets/img/iconos/luna.png" type="image/png">
 
-  <!-- El tema guardado se aplica antes de pintar para evitar el parpadeo -->
-  <script src="/js/tema-inicial.js"></script>
+  <!-- El tema y el idioma guardados se aplican antes de pintar para evitar el parpadeo -->
+  <script src="/js/preferencias-iniciales.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
   <!-- ============ PORTADA ============ -->
   <header class="portada" id="portada">
@@ -52,33 +52,37 @@
     <div class="farol" id="farol" aria-hidden="true"></div>
 
     <div class="portada__contenido">
-      <nav class="nav" aria-label="Principal">
-        <a class="marca" href="#portada" aria-label="Inicio">
+      <nav class="nav" aria-label="Principal" data-t-attr="aria-label:nav.aria">
+        <a class="marca" href="#portada" aria-label="Inicio" data-t-attr="aria-label:nav.inicio">
           <span class="marca__sello"><img id="sello" class="pixel" src="/assets/img/sello/sello-oscuro.png" alt="" width="64" height="64"></span>
           <span class="marca__nombre">Cardani</span>
         </a>
         <div class="nav__enlaces">
-          <a class="nav__enlace" href="#proyectos">Proyectos</a>
-          <a class="nav__enlace" href="#tecnologias">Tecnologías</a>
-          <a class="nav__enlace" href="#sobre-mi">Sobre mí</a>
-          <a class="nav__enlace" href="#contacto">Contacto</a>
+          <a class="nav__enlace" href="#proyectos" data-t="nav.proyectos">Proyectos</a>
+          <a class="nav__enlace" href="#tecnologias" data-t="nav.tecnologias">Tecnologías</a>
+          <a class="nav__enlace" href="#sobre-mi" data-t="nav.sobreMi">Sobre mí</a>
+          <a class="nav__enlace" href="#contacto" data-t="nav.contacto">Contacto</a>
           <button type="button" class="boton boton--secundario" id="btn-tema">
             <img class="pixel icono-16" src="/assets/img/iconos/luna.png" alt="" width="16" height="16">
             <span id="txt-tema">Modo claro</span>
+          </button>
+          <!-- Cambio de idioma: marca el idioma actual; al tocarlo pasa al otro -->
+          <button type="button" class="boton boton--secundario boton-idioma" id="btn-idioma" aria-label="Ver la página en inglés" title="Ver la página en inglés">
+            <span data-idioma="es" class="activo">ES</span><span class="boton-idioma__barra" aria-hidden="true">/</span><span data-idioma="en">EN</span>
           </button>
         </div>
       </nav>
 
       <div class="portada__texto">
-        <h1 class="titulo-xl">Bienvenidos</h1>
+        <h1 class="titulo-xl" data-t="portada.saludo">Bienvenido</h1>
         <p class="titulo-nombre">Carlos Daniel Rodríguez Cano</p>
-        <p class="portada__descripcion">Estudiante de Ingeniería en Sistemas Computacionales. Cuento con experiencia en desarrollo web y trabajo en equipo en proyectos de innovación, participando en múltiples hackathons.</p>
+        <p class="portada__descripcion" data-t="portada.descripcion">Estudiante de Ingeniería en Sistemas Computacionales. Cuento con experiencia en desarrollo web y trabajo en equipo en proyectos de innovación, participando en múltiples hackathons.</p>
         <div class="portada__acciones">
-          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton" href="#proyectos" data-t="portada.verProyectos">Ver proyectos</a>
           <a class="boton boton--secundario" href="https://github.com/Cardani13" rel="noopener" target="_blank"><svg class="icono-boton" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
           <!-- CV: cuando subas public/cv.pdf, cambia este <span> por un <a href="/cv.pdf" target="_blank" rel="noopener">
                con las clases "boton boton--secundario" (sin boton--inactivo, aria-disabled ni title) y el mismo icono. -->
-          <span class="boton boton--secundario boton--inactivo" aria-disabled="true" title="Disponible pronto"><svg class="icono-boton" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h11l5 5v19H4zM6 2v20h12V7h-5V2zM8 11h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>CV</span>
+          <span class="boton boton--secundario boton--inactivo" aria-disabled="true" title="Disponible pronto" data-t-attr="title:portada.cvPronto"><svg class="icono-boton" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h11l5 5v19H4zM6 2v20h12V7h-5V2zM8 11h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>CV</span>
         </div>
       </div>
     </div>
@@ -88,21 +92,21 @@
 
     <!-- ============ PROYECTOS ============ -->
     <section id="proyectos" class="seccion proyectos" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos" class="titulo-l">Proyectos</h2>
+      <h2 id="titulo-proyectos" class="titulo-l" data-t="proyectos.titulo">Proyectos</h2>
 
       <div class="proyectos__cuerpo">
-        <nav class="lista" id="lista-proyectos" aria-label="Lista de proyectos"></nav>
+        <nav class="lista" id="lista-proyectos" aria-label="Lista de proyectos" data-t-attr="aria-label:proyectos.lista"></nav>
 
         <div class="ficha borde-pixel">
           <div class="ficha__franja" id="franja" aria-hidden="true"></div>
           <div class="ficha__cuerpo">
             <article class="ficha__articulo" id="ficha" aria-live="polite"></article>
             <div class="ficha__pie">
-              <p class="ficha__ayuda"><kbd>←</kbd> <kbd>→</kbd> para navegar</p>
+              <p class="ficha__ayuda"><kbd>←</kbd> <kbd>→</kbd> <span data-t="proyectos.ayuda">para navegar</span></p>
               <div class="ficha__flechas">
-                <button type="button" class="boton boton--secundario" id="btn-anterior">Anterior</button>
+                <button type="button" class="boton boton--secundario" id="btn-anterior" data-t="proyectos.anterior">Anterior</button>
                 <span class="ficha__contador" id="contador-proyectos"></span>
-                <button type="button" class="boton boton--secundario" id="btn-siguiente">Siguiente</button>
+                <button type="button" class="boton boton--secundario" id="btn-siguiente" data-t="proyectos.siguiente">Siguiente</button>
               </div>
             </div>
           </div>
@@ -116,17 +120,17 @@
 
     <!-- ============ TECNOLOGÍAS ============ -->
     <section id="tecnologias" class="seccion tecnologias" aria-labelledby="titulo-tecnologias">
-      <h2 id="titulo-tecnologias" class="titulo-l">Tecnologías</h2>
-      <p class="tecnologias__intro">Lo que he usado en mis proyectos y en mi día a día. Toca una para ver cómo la he usado.</p>
+      <h2 id="titulo-tecnologias" class="titulo-l" data-t="tecnologias.titulo">Tecnologías</h2>
+      <p class="tecnologias__intro" data-t="tecnologias.intro">Lo que he usado en mis proyectos y en mi día a día. Toca una para ver cómo la he usado.</p>
 
       <!-- Se dibuja desde js/modules/tecnologias.js con data/tecnologias.json -->
       <div class="cielo-tec borde-pixel" id="cielo-tecnologias"></div>
       <div class="detalle-tec borde-pixel" id="detalle-tecnologia" aria-live="polite"></div>
       <details class="tabla-tec">
-        <summary>Ver las tecnologías como lista</summary>
+        <summary data-t="tecnologias.verLista">Ver las tecnologías como lista</summary>
         <div class="tabla-tec__marco">
           <table>
-            <thead><tr><th scope="col">Tecnología</th><th scope="col">Grupo</th><th scope="col">Cómo la he usado</th></tr></thead>
+            <thead><tr><th scope="col" data-t="tecnologias.colTecnologia">Tecnología</th><th scope="col" data-t="tecnologias.colGrupo">Grupo</th><th scope="col" data-t="tecnologias.colUso">Cómo la he usado</th></tr></thead>
             <tbody id="lista-tecnologias"></tbody>
           </table>
         </div>
@@ -135,23 +139,23 @@
 
     <!-- ============ SOBRE MÍ ============ -->
     <section id="sobre-mi" class="seccion sobre-mi" aria-labelledby="titulo-sobre-mi">
-      <h2 id="titulo-sobre-mi" class="titulo-l sobre-mi__titulo">Sobre mí</h2>
+      <h2 id="titulo-sobre-mi" class="titulo-l sobre-mi__titulo" data-t="sobre.titulo">Sobre mí</h2>
       <div class="sobre-mi__texto">
-        <p>Estudio Ingeniería en Sistemas Computacionales en el TecNM, campus Veracruz. Me gusta investigar tecnología, ciencias naturales y filosofía, y casi todo lo que construyo empieza por curiosidad.</p>
-        <p>A lo largo de mi formación he trabajado en distintos sistemas web: del lado del servidor, con APIs y bases de datos, y del lado del cliente, con interfaces para escritorio y celular, mapas interactivos y procesamiento de datos.</p>
+        <p data-t="sobre.p1">Estudio Ingeniería en Sistemas Computacionales en el TecNM, campus Veracruz. Me gusta investigar tecnología, ciencias naturales y filosofía, y casi todo lo que construyo empieza por curiosidad.</p>
+        <p data-t="sobre.p2">A lo largo de mi formación he trabajado en distintos sistemas web: del lado del servidor, con APIs y bases de datos, y del lado del cliente, con interfaces para escritorio y celular, mapas interactivos y procesamiento de datos.</p>
       </div>
       <div class="formacion">
-        <h3 class="formacion__titulo">Formación</h3>
+        <h3 class="formacion__titulo" data-t="formacion.titulo">Formación</h3>
         <ol class="formacion__lista">
           <li class="formacion__item">
-            <p class="formacion__grado">Ingeniería en Sistemas Computacionales</p>
-            <p class="formacion__lugar">TecNM, campus Veracruz</p>
-            <p class="formacion__estado">7.º semestre · en curso</p>
+            <p class="formacion__grado" data-t="formacion.ingenieria">Ingeniería en Sistemas Computacionales</p>
+            <p class="formacion__lugar" data-t="formacion.tecnm">TecNM, campus Veracruz</p>
+            <p class="formacion__estado" data-t="formacion.semestre">7.º semestre · en curso</p>
           </li>
           <li class="formacion__item">
-            <p class="formacion__grado">Técnico en Programación</p>
+            <p class="formacion__grado" data-t="formacion.tecnico">Técnico en Programación</p>
             <p class="formacion__lugar">CBTis 79</p>
-            <p class="formacion__estado">Concluido</p>
+            <p class="formacion__estado" data-t="formacion.concluido">Concluido</p>
           </li>
         </ol>
       </div>
@@ -161,34 +165,34 @@
     <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
       <div class="contacto__intro">
         <div class="contacto__titulo"><span class="carta pixel" id="carta" aria-hidden="true"></span>
-        <h2 id="titulo-contacto" class="titulo-l">Contacto</h2></div>
-        <p class="contacto__texto">¿Tienes un proyecto o una vacante de prácticas? Escríbeme por aquí, por correo o en mis redes, y te respondo pronto.</p>
+        <h2 id="titulo-contacto" class="titulo-l" data-t="contacto.titulo">Contacto</h2></div>
+        <p class="contacto__texto" data-t="contacto.texto">¿Tienes un proyecto o una vacante de prácticas? Escríbeme por aquí, por correo o en mis redes, y te respondo pronto.</p>
         <div class="contacto__correo">
           <code id="correo">contacto@cardani.dev</code>
-          <button type="button" class="boton boton--secundario boton--chico" id="btn-copiar">Copiar</button>
+          <button type="button" class="boton boton--secundario boton--chico" id="btn-copiar" data-t="contacto.copiar">Copiar</button>
           <span class="contacto__aviso" id="aviso-copiar" role="status"></span>
         </div>
         <div class="contacto__botones">
           <a class="boton boton--secundario boton--chico" href="https://github.com/Cardani13" rel="noopener" target="_blank"><svg class="icono-boton" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
           <a class="boton boton--secundario boton--chico" href="https://www.linkedin.com/in/carlos-daniel-rodr%C3%ADguez-cano-279a12302" rel="noopener" target="_blank"><svg class="icono-boton" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
-          <a class="boton boton--secundario boton--chico" href="mailto:contacto@cardani.dev">Escribir correo</a>
+          <a class="boton boton--secundario boton--chico" href="mailto:contacto@cardani.dev" data-t="contacto.escribir">Escribir correo</a>
         </div>
       </div>
 
       <form class="formulario borde-pixel" id="formulario" action="/api/contacto" method="post" novalidate>
         <div class="formulario__fila">
         <div class="campo">
-          <label for="f-nombre">Nombre</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required minlength="2" maxlength="80">
+          <label for="f-nombre" data-t="contacto.nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" data-t-attr="placeholder:contacto.nombreEjemplo" required minlength="2" maxlength="80">
         </div>
         <div class="campo">
-          <label for="f-correo">Correo</label>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required maxlength="120">
+          <label for="f-correo" data-t="contacto.correo">Correo</label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" data-t-attr="placeholder:contacto.correoEjemplo" required maxlength="120">
         </div>
         </div>
         <div class="campo">
-          <label for="f-mensaje">Mensaje</label>
-          <textarea id="f-mensaje" name="mensaje" rows="5" placeholder="Cuéntame en qué puedo ayudarte" required minlength="10" maxlength="2000"></textarea>
+          <label for="f-mensaje" data-t="contacto.mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" rows="5" placeholder="Cuéntame en qué puedo ayudarte" data-t-attr="placeholder:contacto.mensajeEjemplo" required minlength="10" maxlength="2000"></textarea>
         </div>
         <!-- Campo trampa: las personas no lo ven; los bots suelen llenarlo -->
         <div class="campo campo--trampa" aria-hidden="true">
@@ -197,7 +201,7 @@
         </div>
         <!-- Clave pública de Turnstile (la clave secreta vive solo como secreto del Worker) -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2fWtOENNENzMOz" data-theme="auto" data-language="es"></div>
-        <button type="submit" class="boton" id="btn-enviar">Enviar mensaje</button>
+        <button type="submit" class="boton" id="btn-enviar" data-t="contacto.enviar">Enviar mensaje</button>
         <p class="formulario__estado" id="estado-formulario" role="status"></p>
       </form>
     </section>

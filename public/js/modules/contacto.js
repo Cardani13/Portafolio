@@ -1,10 +1,12 @@
 // Sección de contacto: animación de la carta, botón de copiar y envío del formulario.
 import { $ } from './utilidades.js';
+import { t } from './idioma.js';
 
+// Clave del texto para cada error que devuelve /api/contacto
 const MENSAJES_ERROR = {
-  campos: 'Revisa los campos marcados.',
-  turnstile: 'No pudimos comprobar que eres una persona. Recarga la página e inténtalo de nuevo.',
-  envio: 'No se pudo enviar el mensaje. Inténtalo más tarde o escríbeme a contacto@cardani.dev.',
+  campos: 'contacto.errorCampos',
+  turnstile: 'contacto.errorTurnstile',
+  envio: 'contacto.errorEnvio',
 };
 
 function abrirCartaAlLlegar() {
@@ -21,9 +23,9 @@ function botonCopiar() {
   $('btn-copiar').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('correo').textContent.trim());
-      $('aviso-copiar').textContent = 'Copiado';
+      $('aviso-copiar').textContent = t('contacto.copiado');
     } catch {
-      $('aviso-copiar').textContent = 'Selecciónalo y cópialo';
+      $('aviso-copiar').textContent = t('contacto.copiaManual');
     }
     setTimeout(() => { $('aviso-copiar').textContent = ''; }, 2400);
   });
@@ -47,10 +49,10 @@ function formulario() {
   form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     estado.className = 'formulario__estado';
-    if (!validar(form)) { estado.textContent = MENSAJES_ERROR.campos; estado.classList.add('error'); return; }
+    if (!validar(form)) { estado.textContent = t(MENSAJES_ERROR.campos); estado.classList.add('error'); return; }
 
     enviar.disabled = true;
-    estado.textContent = 'Enviando…';
+    estado.textContent = t('contacto.enviando');
 
     try {
       const respuesta = await fetch(form.action, {
@@ -62,10 +64,10 @@ function formulario() {
       if (!respuesta.ok || !datos.ok) throw new Error(datos.error || 'envio');
 
       form.reset();
-      estado.textContent = 'Mensaje enviado. Gracias, te respondo pronto.';
+      estado.textContent = t('contacto.enviado');
       estado.classList.add('ok');
     } catch (error) {
-      estado.textContent = MENSAJES_ERROR[error.message] || MENSAJES_ERROR.envio;
+      estado.textContent = t(MENSAJES_ERROR[error.message] || MENSAJES_ERROR.envio);
       estado.classList.add('error');
     } finally {
       enviar.disabled = false;

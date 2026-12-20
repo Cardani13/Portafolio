@@ -1,54 +1,59 @@
 {
-  "_ayuda": "Grupos de la sección Tecnologías. 'ancho' es cuántas de las 4 columnas ocupa el grupo. Las estrellas se estiran solas para llenar ese ancho. 'x' y 'y' colocan cada estrella en su constelación (el lienzo mide 300 × 170 por columna). En celular se acomodan solas en vertical. 'logo' es el nombre del archivo en /assets/img/logos/. 'uso' es el texto que aparece al tocar la estrella.",
+  "_ayuda": "Grupos de la sección Tecnologías. 'ancho' es cuántas de las 4 columnas ocupa el grupo. Las estrellas se estiran solas para llenar ese ancho. 'x' y 'y' colocan cada estrella en su constelación (el lienzo mide 300 × 170 por columna). En celular se acomodan solas en vertical. 'logo' es el nombre del archivo en /assets/img/logos/. 'uso' es el texto que aparece al tocar la estrella. 'en' guarda la versión en inglés de 'nombre' (en los grupos) y de 'uso' (en las tecnologías).",
   "grupos": [
     {
       "nombre": "Lenguajes",
+      "en": { "nombre": "Languages" },
       "ancho": 1,
       "tecnologias": [
-        { "nombre": "Python", "logo": "python", "x": 45, "y": 50, "uso": "Scripts de datos en CENTINELA, el pipeline por regiones de IgnisSync y el backend de SIGRIV y JARANA." },
-        { "nombre": "TypeScript", "logo": "typescript", "x": 95, "y": 125, "uso": "Toda la app de JARANA y la web de AKASHA, con tipos para datos, rutas y componentes." },
-        { "nombre": "JavaScript", "logo": "javascript", "x": 150, "y": 40, "uso": "La app ciudadana y el panel de CENTINELA: mapa, alarmas y avisos." },
-        { "nombre": "CSS", "logo": "css", "x": 265, "y": 45, "uso": "Estilos de AKASHA con CSS Modules, de CENTINELA y de este portafolio en pixel art." },
-        { "nombre": "HTML", "logo": "html", "x": 205, "y": 115, "uso": "La estructura de mis páginas, incluido este portafolio, cuidando la accesibilidad." }
+        { "nombre": "Python", "logo": "python", "x": 45, "y": 50, "uso": "Scripts de datos en CENTINELA, el pipeline por regiones de IgnisSync y el backend de SIGRIV y JARANA.", "en": {"uso": "Data scripts in CENTINELA, the region-by-region pipeline of IgnisSync and the backend of SIGRIV and JARANA."} },
+        { "nombre": "TypeScript", "logo": "typescript", "x": 95, "y": 125, "uso": "Toda la app de JARANA y la web de AKASHA, con tipos para datos, rutas y componentes.", "en": {"uso": "The whole JARANA app and the AKASHA website, with types for data, routes and components."} },
+        { "nombre": "JavaScript", "logo": "javascript", "x": 150, "y": 40, "uso": "La app ciudadana y el panel de CENTINELA: mapa, alarmas y avisos.", "en": {"uso": "The citizen app and the dashboard of CENTINELA: map, alarms and alerts."} },
+        { "nombre": "CSS", "logo": "css", "x": 265, "y": 45, "uso": "Estilos de AKASHA con CSS Modules, de CENTINELA y de este portafolio en pixel art.", "en": {"uso": "Styles for AKASHA with CSS Modules, for CENTINELA and for this pixel art portfolio."} },
+        { "nombre": "HTML", "logo": "html", "x": 205, "y": 115, "uso": "La estructura de mis páginas, incluido este portafolio, cuidando la accesibilidad.", "en": {"uso": "The structure of my pages, including this portfolio, with care for accessibility."} }
       ]
     },
     {
       "nombre": "Frameworks y librerías",
+      "en": { "nombre": "Frameworks and libraries" },
       "ancho": 2,
       "tecnologias": [
-        { "nombre": "React", "logo": "react", "x": 50, "y": 60, "uso": "Pantallas de CENTINELA, JARANA y AKASHA: formularios, hojas deslizables, retos y navegación." },
-        { "nombre": "Next.js", "logo": "nextjs", "x": 120, "y": 130, "uso": "AKASHA: páginas del catálogo, sesión de usuario y progreso de lectura." },
-        { "nombre": "FastAPI", "logo": "fastapi", "x": 200, "y": 45, "uso": "La API de SIGRIV (reportes, panel de admin, límite de peticiones y correos) y el backend de JARANA." },
-        { "nombre": "Mapbox GL", "logo": "mapbox", "x": 290, "y": 115, "uso": "Mapas de CENTINELA y JARANA: rutas a pie, paradas y guía por las calles." },
-        { "nombre": "MapLibre", "logo": "maplibre", "x": 370, "y": 40, "uso": "El mapa de CENTINELA con ríos del INEGI, escuelas y zonas de riesgo." },
-        { "nombre": "H3", "logo": "h3", "x": 440, "y": 120, "uso": "Agrupar focos de calor en hexágonos en IgnisSync y zonas de riesgo en CENTINELA." }
+        { "nombre": "React", "logo": "react", "x": 50, "y": 60, "uso": "Pantallas de CENTINELA, JARANA y AKASHA: formularios, hojas deslizables, retos y navegación.", "en": {"uso": "Screens for CENTINELA, JARANA and AKASHA: forms, bottom sheets, challenges and navigation."} },
+        { "nombre": "Next.js", "logo": "nextjs", "x": 120, "y": 130, "uso": "AKASHA: páginas del catálogo, sesión de usuario y progreso de lectura.", "en": {"uso": "AKASHA: catalog pages, user sessions and progress tracking."} },
+        { "nombre": "FastAPI", "logo": "fastapi", "x": 200, "y": 45, "uso": "La API de SIGRIV (reportes, panel de admin, límite de peticiones y correos) y el backend de JARANA.", "en": {"uso": "The SIGRIV API (reports, admin panel, rate limiting and emails) and the JARANA backend."} },
+        { "nombre": "Mapbox GL", "logo": "mapbox", "x": 290, "y": 115, "uso": "Mapas de CENTINELA y JARANA: rutas a pie, paradas y guía por las calles.", "en": {"uso": "Maps for CENTINELA and JARANA: walking routes, stops and street guidance."} },
+        { "nombre": "MapLibre", "logo": "maplibre", "x": 370, "y": 40, "uso": "El mapa de CENTINELA con ríos del INEGI, escuelas y zonas de riesgo.", "en": {"uso": "The CENTINELA map with INEGI rivers, schools and risk zones."} },
+        { "nombre": "H3", "logo": "h3", "x": 440, "y": 120, "uso": "Agrupar focos de calor en hexágonos en IgnisSync y zonas de riesgo en CENTINELA.", "en": {"uso": "Grouping fire hotspots into hexagons in IgnisSync and risk zones in CENTINELA."} }
       ]
     },
     {
       "nombre": "Bases de datos",
+      "en": { "nombre": "Databases" },
       "ancho": 1,
       "tecnologias": [
-        { "nombre": "Supabase", "logo": "supabase", "x": 60, "y": 55, "uso": "Base de datos y autenticación en SIGRIV, JARANA y AKASHA." },
-        { "nombre": "PostgreSQL", "logo": "postgresql", "x": 150, "y": 125, "uso": "Tablas y migraciones de JARANA: lugares, retos, eventos y comercios." },
-        { "nombre": "DuckDB", "logo": "duckdb", "x": 240, "y": 60, "uso": "Procesar millones de registros satelitales de incendios en IgnisSync." }
+        { "nombre": "Supabase", "logo": "supabase", "x": 60, "y": 55, "uso": "Base de datos y autenticación en SIGRIV, JARANA y AKASHA.", "en": {"uso": "Database and authentication in SIGRIV, JARANA and AKASHA."} },
+        { "nombre": "PostgreSQL", "logo": "postgresql", "x": 150, "y": 125, "uso": "Tablas y migraciones de JARANA: lugares, retos, eventos y comercios.", "en": {"uso": "Tables and migrations for JARANA: places, challenges, events and shops."} },
+        { "nombre": "DuckDB", "logo": "duckdb", "x": 240, "y": 60, "uso": "Procesar millones de registros satelitales de incendios en IgnisSync.", "en": {"uso": "Processing millions of satellite fire records in IgnisSync."} }
       ]
     },
     {
       "nombre": "Herramientas",
+      "en": { "nombre": "Tools" },
       "ancho": 2,
       "tecnologias": [
-        { "nombre": "Git", "logo": "git", "x": 60, "y": 60, "uso": "Control de versiones en todos mis proyectos, trabajando en equipo con ramas." },
-        { "nombre": "GitHub", "logo": "github", "x": 150, "y": 125, "uso": "Repositorios del equipo, revisión de cambios y despliegues." },
-        { "nombre": "VS Code", "logo": "vscode", "x": 250, "y": 50, "uso": "Mi editor de todos los días." },
-        { "nombre": "Linux", "logo": "linux", "x": 335, "y": 120, "uso": "Servidores y terminal para correr pipelines y despliegues." }
+        { "nombre": "Git", "logo": "git", "x": 60, "y": 60, "uso": "Control de versiones en todos mis proyectos, trabajando en equipo con ramas.", "en": {"uso": "Version control in all my projects, working with branches as a team."} },
+        { "nombre": "GitHub", "logo": "github", "x": 150, "y": 125, "uso": "Repositorios del equipo, revisión de cambios y despliegues.", "en": {"uso": "Team repositories, code review and deployments."} },
+        { "nombre": "VS Code", "logo": "vscode", "x": 250, "y": 50, "uso": "Mi editor de todos los días.", "en": {"uso": "My everyday editor."} },
+        { "nombre": "Linux", "logo": "linux", "x": 335, "y": 120, "uso": "Servidores y terminal para correr pipelines y despliegues.", "en": {"uso": "Servers and the terminal for running pipelines and deployments."} }
       ]
     },
     {
       "nombre": "Agentes de IA",
+      "en": { "nombre": "AI agents" },
       "ancho": 2,
       "tecnologias": [
-        { "nombre": "Claude Code", "logo": "claude-code", "x": 75, "y": 65, "uso": "Agente de IA para programar, revisar código y documentar." },
-        { "nombre": "Antigravity", "logo": "antigravity", "x": 200, "y": 120, "uso": "Agente de IA de Google para prototipar y depurar más rápido." }
+        { "nombre": "Claude Code", "logo": "claude-code", "x": 75, "y": 65, "uso": "Agente de IA para programar, revisar código y documentar.", "en": {"uso": "AI agent for coding, reviewing code and writing documentation."} },
+        { "nombre": "Antigravity", "logo": "antigravity", "x": 200, "y": 120, "uso": "Agente de IA de Google para prototipar y depurar más rápido.", "en": {"uso": "Google's AI agent for prototyping and debugging faster."} }
       ]
     }
   ]

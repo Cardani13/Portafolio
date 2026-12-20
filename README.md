@@ -25,9 +25,11 @@ Portafolio/
 │  │  └─ secciones/            portada, proyectos, sobre mí, contacto, pie, 404
 │  ├─ js/
 │  │  ├─ main.js               arranca cada módulo
-│  │  ├─ tema-inicial.js       aplica el tema guardado antes de pintar
-│  │  └─ modules/              tema, parallax, farol, navegación, proyectos, ciudad, contacto
-│  └─ data/proyectos.json      los proyectos que se muestran
+│  │  ├─ preferencias-iniciales.js  aplica el tema y el idioma guardados antes de pintar
+│  │  ├─ perdido.js            textos de la página 404
+│  │  ├─ idiomas/              textos de la página: es.js y en.js
+│  │  └─ modules/              idioma, tema, parallax, farol, navegación, proyectos, ciudad, contacto
+│  └─ data/                    proyectos.json y tecnologias.json (con su versión en inglés)
 ├─ worker/                     API del formulario (Cloudflare Worker)
 │  ├─ index.js                 rutas
 │  ├─ routes/contacto.js       POST /api/contacto
@@ -42,6 +44,10 @@ Portafolio/
 **Agregar o editar un proyecto.** Edita `public/data/proyectos.json`: copia un bloque y cambia sus datos. Si falta `app`, `codigo` o `captura`, su botón o recuadro no aparece.
 
 **Agregar una captura.** Guarda la imagen en `public/assets/img/capturas/` (PNG o WebP, unos 1280 px de ancho) y pon su ruta en `captura`, por ejemplo `"/assets/img/capturas/sigriv.webp"`.
+
+**Cambiar o agregar un texto.** Los textos fijos viven en `public/js/idiomas/es.js` y `en.js`, con la misma clave en los dos. En el HTML se enlazan con `data-t="clave"` (texto) o `data-t-attr="placeholder:clave"` (atributo). En los JSON, cada proyecto y tecnología lleva un bloque `"en"` con su versión en inglés; si falta, se muestra el español.
+
+**Idioma.** El botón ES / EN de la barra cambia de idioma y se recuerda. La primera vez se usa el idioma del navegador. Para compartir el enlace en un idioma: `https://cardani.dev/?lang=en`.
 
 **Cambiar colores.** Solo en `public/css/tokens.css`.
 

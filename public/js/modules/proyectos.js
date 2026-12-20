@@ -1,13 +1,6 @@
 // Lista de proyectos y ficha con el detalle del seleccionado.
 import { $, crear, sinMovimiento } from './utilidades.js';
-
-const MEDALLAS = {
-  regional: 'Medalla regional',
-  nacional: 'Medalla nacional',
-  nasa: 'Medalla NASA Space Apps',
-  techweek: 'Medalla TechWeek',
-  personal: 'Proyecto personal',
-};
+import { t, local, alCambiarIdioma } from './idioma.js';
 
 function crearBotonLista(proyecto) {
   return crear('button', { type: 'button', clase: 'lista__item', 'data-id': proyecto.id, 'aria-pressed': 'false' },
@@ -25,24 +18,24 @@ function crearFicha(p) {
 
   // Una sola línea con el evento, la medalla y mi rol; debajo, las tecnologías sin título
   const contexto = crear('p', { clase: 'ficha__contexto' },
-    p.medalla && crear('img', { clase: 'pixel', src: `/assets/img/medallas/medalla-${p.medalla}.png`, alt: MEDALLAS[p.medalla] || '', width: 24, height: 24 }),
-    crear('span', { texto: p.aplicacion }),
-    p.rol && crear('span', { clase: 'ficha__rol', texto: `Rol: ${p.rol}` }));
+    p.medalla && crear('img', { clase: 'pixel', src: `/assets/img/medallas/medalla-${p.medalla}.png`, alt: t(`medalla.${p.medalla}`), width: 24, height: 24 }),
+    crear('span', { texto: local(p, 'aplicacion') }),
+    p.rol && crear('span', { clase: 'ficha__rol', texto: t('proyectos.rol', local(p, 'rol')) }));
 
-  const datos = crear('ul', { clase: 'chips', 'aria-label': 'Tecnologías' }, ...p.tecnologias.map((t) => crear('li', { texto: t })));
+  const datos = crear('ul', { clase: 'chips', 'aria-label': t('proyectos.tecnologias') }, ...p.tecnologias.map((t) => crear('li', { texto: t })));
 
   // "Abrir app" es el único botón de acento; si no hay enlace, el botón no aparece
   const botones = crear('div', { clase: 'ficha__botones' },
-    p.app && crear('a', { clase: 'boton', href: p.app, rel: 'noopener', target: '_blank', 'aria-label': `Abrir la app de ${p.nombre} (pestaña nueva)` }, 'Abrir app'),
-    p.codigo && crear('a', { clase: 'boton boton--secundario', href: p.codigo, rel: 'noopener', target: '_blank', 'aria-label': `Ver el código de ${p.nombre} en GitHub (pestaña nueva)` }, 'Ver código'),
+    p.app && crear('a', { clase: 'boton', href: p.app, rel: 'noopener', target: '_blank', 'aria-label': t('proyectos.abrirAppAria', p.nombre) }, t('proyectos.abrirApp')),
+    p.codigo && crear('a', { clase: 'boton boton--secundario', href: p.codigo, rel: 'noopener', target: '_blank', 'aria-label': t('proyectos.verCodigoAria', p.nombre) }, t('proyectos.verCodigo')),
   );
 
   const info = crear('div', { clase: 'ficha__info' },
-    contexto, crear('p', { clase: 'ficha__descripcion', texto: p.descripcion }), datos, botones);
+    contexto, crear('p', { clase: 'ficha__descripcion', texto: local(p, 'descripcion') }), datos, botones);
 
   // La captura solo se muestra si existe
   const captura = p.captura && crear('figure', { clase: 'ficha__captura borde-pixel' },
-    crear('img', { src: p.captura, alt: `Captura de ${p.nombre}`, loading: 'lazy' }));
+    crear('img', { src: p.captura, alt: t('proyectos.captura', p.nombre), loading: 'lazy' }));
 
   // Columna derecha: captura y, debajo, la navegación entre proyectos (se mueve aquí en ver())
   const lado = crear('div', { clase: 'ficha__lado' }, captura, crear('div', { clase: 'ficha__hueco-pie' }));
@@ -158,6 +151,9 @@ export function iniciarProyectos(proyectos) {
     clearTimeout(espera);
     espera = setTimeout(igualarAltura, 150);
   });
+
+  // Al cambiar de idioma los textos cambian de largo: se vuelve a pintar y a medir
+  alCambiarIdioma(igualarAltura);
 
   ver(0);
   igualarAltura();

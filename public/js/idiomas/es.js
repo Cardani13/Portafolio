@@ -19,7 +19,8 @@ export default {
 
   // Portada
   'portada.saludo': 'Bienvenido',
-  'portada.descripcion': 'Estudiante de Ingeniería en Sistemas Computacionales. Cuento con experiencia en desarrollo web y trabajo en equipo en proyectos de innovación, participando en múltiples hackathons.',
+  'portada.carrera': 'Estudiante de Ingeniería en Sistemas Computacionales',
+  'portada.descripcion': 'Cuento con experiencia en desarrollo web y trabajo en equipo en proyectos de innovación, participando en múltiples hackathons.',
   'portada.verProyectos': 'Ver proyectos',
   'portada.cvPronto': 'Disponible pronto',
 

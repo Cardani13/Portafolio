@@ -18,7 +18,8 @@ export default {
 
   // Hero
   'portada.saludo': 'Welcome',
-  'portada.descripcion': 'Computer Systems Engineering student. I have experience in web development and teamwork on innovation projects, and I have taken part in multiple hackathons.',
+  'portada.carrera': 'Computer Systems Engineering student',
+  'portada.descripcion': 'I have experience in web development and teamwork on innovation projects, and I have taken part in multiple hackathons.',
   'portada.verProyectos': 'See projects',
   'portada.cvPronto': 'Coming soon',
 

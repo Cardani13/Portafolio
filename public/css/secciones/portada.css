@@ -53,7 +53,8 @@
 .portada__texto h1, .portada__texto .titulo-nombre { color: var(--hero); }
 .portada__texto .titulo-nombre { margin-top: -8px; }
 .portada__acciones { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-left: -4px; }
-.portada__descripcion { max-width: 440px; font-size: 20px; line-height: 30px; font-weight: 500; color: var(--hero); }
+.portada__carrera { max-width: 440px; font: 600 22px/30px var(--letra-texto); color: var(--enlace); }
+.portada__descripcion { max-width: 440px; font-size: 18px; line-height: 28px; font-weight: 500; color: var(--hero); }
 
 /* ---------- La ciudad como menú ---------- */
 .ciudad { position: absolute; inset: 0 -16px; z-index: 1; pointer-events: none; }

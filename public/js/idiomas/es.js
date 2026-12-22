@@ -43,6 +43,7 @@ export default {
   'medalla.nasa': 'Medalla NASA Space Apps',
   'medalla.techweek': 'Medalla TechWeek',
   'medalla.personal': 'Proyecto personal',
+  'medalla.cliente': 'Proyecto para cliente',
   'ciudad.ver': (nombre) => `Ver ${nombre}`,
 
   // Tecnologías

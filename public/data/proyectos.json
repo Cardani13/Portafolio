@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Para agregar un proyecto, copia un bloque y cambia sus datos. 'rol' es lo que hiciste tú en el equipo. 'tecnologias' son solo las que usaste en tu rol y deben llamarse igual que en tecnologias.json. 'app', 'codigo' y 'captura' son opcionales: si faltan, su botón o recuadro no se muestra. 'medalla' es uno de: regional, nacional, nasa, techweek, personal. 'paneo' mueve la franja de la ficha a otro punto de la ciudad (en px). 'ventana' es el punto de la portada donde vive el proyecto, en píxeles del arte de 480 × 180. 'en' guarda la versión en inglés de 'descripcion', 'aplicacion' y 'rol'; si falta un campo ahí, se usa el de español.",
+  "_ayuda": "Para agregar un proyecto, copia un bloque y cambia sus datos. 'rol' es lo que hiciste tú en el equipo. 'tecnologias' son solo las que usaste en tu rol y deben llamarse igual que en tecnologias.json. 'app', 'codigo' y 'captura' son opcionales: si faltan, su botón o recuadro no se muestra. Si el código no es público, usa 'avisoCodigo' con el motivo: se muestra en lugar del botón, y desaparece al poner 'codigo'. 'medalla' es uno de: regional, nacional, nasa, techweek, personal, cliente. 'paneo' mueve la franja de la ficha a otro punto de la ciudad (en px). 'ventana' es el punto de la portada donde vive el proyecto, en píxeles del arte de 480 × 180. 'en' guarda la versión en inglés de 'descripcion', 'aplicacion', 'rol' y 'avisoCodigo'; si falta un campo ahí, se usa el de español.",
   "proyectos": [
     {
       "id": "sigriv",
@@ -95,6 +95,26 @@
       "en": {
         "descripcion": "Personal library for the Fate saga and the Nasuverse. It orders every work so you know which order to watch them in and keeps track of what you have already seen.",
         "aplicacion": "Personal project"
+      }
+    },
+    {
+      "id": "hormi",
+      "nombre": "Hormi",
+      "icono": "hormiga",
+      "descripcion": "App para llevar tus finanzas personales y de grupo: ingresos, gastos, presupuestos, deudas y cuánto se te va en gastos hormiga. Es una PWA: funciona en cualquier dispositivo, se instala como app y permite entrar con huella o Face ID.",
+      "rol": "Full stack",
+      "tecnologias": ["React", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "PostgreSQL", "Docker", "Cloudflare", "Railway"],
+      "aplicacion": "Proyecto para cliente",
+      "medalla": "cliente",
+      "app": "https://hormi-demo.cardani.dev",
+      "avisoCodigo": "Código propiedad del cliente",
+      "captura": "/assets/img/capturas/hormi.webp",
+      "paneo": -480,
+      "ventana": { "x": 406, "y": 126 },
+      "en": {
+        "descripcion": "App to manage your personal and group finances: income, expenses, budgets, debts and how much slips away in small everyday purchases. It is a PWA: it works on any device, installs like an app and lets you sign in with your fingerprint or Face ID.",
+        "aplicacion": "Client project",
+        "avisoCodigo": "Code owned by the client"
       }
     }
   ],

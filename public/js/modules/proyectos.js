@@ -28,6 +28,8 @@ function crearFicha(p) {
   const botones = crear('div', { clase: 'ficha__botones' },
     p.app && crear('a', { clase: 'boton', href: p.app, rel: 'noopener', target: '_blank', 'aria-label': t('proyectos.abrirAppAria', p.nombre) }, t('proyectos.abrirApp')),
     p.codigo && crear('a', { clase: 'boton boton--secundario', href: p.codigo, rel: 'noopener', target: '_blank', 'aria-label': t('proyectos.verCodigoAria', p.nombre) }, t('proyectos.verCodigo')),
+    // Si el código no es público, un aviso explica por qué en lugar del botón
+    !p.codigo && p.avisoCodigo && crear('p', { clase: 'ficha__aviso', texto: local(p, 'avisoCodigo') }),
   );
 
   const info = crear('div', { clase: 'ficha__info' },

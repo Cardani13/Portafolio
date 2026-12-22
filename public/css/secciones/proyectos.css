@@ -68,6 +68,8 @@
 .medalla img { width: 32px; height: 32px; flex: none; }
 
 .ficha__botones { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+/* Aviso en lugar de "Ver código" cuando el repositorio no es público */
+.ficha__aviso { flex: 1 1 140px; margin: 0; align-self: center; font: 400 14px/20px var(--letra-codigo); color: var(--texto); }
 
 .ficha__captura { margin: 4px; }
 /* Todas las capturas ocupan el mismo marco 16:10; si una es vertical (como JARANA) se centra sin estirar */

@@ -41,7 +41,7 @@ Portafolio/
 
 ## Tareas comunes
 
-**Agregar o editar un proyecto.** Edita `public/data/proyectos.json`: copia un bloque y cambia sus datos. Si falta `app`, `codigo` o `captura`, su botón o recuadro no aparece.
+**Agregar o editar un proyecto.** Edita `public/data/proyectos.json`: copia un bloque y cambia sus datos. Si falta `app`, `codigo` o `captura`, su botón o recuadro no aparece. Si el código no es público, pon el motivo en `avisoCodigo`; al agregar `codigo`, el botón lo reemplaza.
 
 **Agregar una captura.** Guarda la imagen en `public/assets/img/capturas/` (PNG o WebP, unos 1280 px de ancho) y pon su ruta en `captura`, por ejemplo `"/assets/img/capturas/sigriv.webp"`.
 
